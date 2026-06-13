@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anthropic-openai-shim"
+version = "0.1.0"
+description = "Stdlib-only HTTP shim translating Anthropic /v1/messages to OpenAI /v1/chat/completions, so Anthropic-SDK-shaped clients can drive any local OpenAI-compatible server."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Jeff Deming" }]
+keywords = ["anthropic", "openai", "llm", "proxy", "shim", "llama.cpp", "vllm", "local-llm"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Libraries",
+    "Intended Audience :: Developers",
+]
+# The shim itself has ZERO runtime dependencies (stdlib only).
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0,<9"]
+
+[project.scripts]
+anthropic-openai-shim = "anthropic_openai_shim:main"
+
+[tool.setuptools]
+py-modules = ["anthropic_openai_shim"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
